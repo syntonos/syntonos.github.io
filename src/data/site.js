@@ -18,8 +18,12 @@ export const site = {
     description:
       'Send me a message! I\'d love to chat!',
     googleForm: {
-      url: 'https://forms.gle/47c3AnD2SNr8AeWc6', // e.g. 'https://docs.google.com/forms/d/e/1FAIpQLSc.../formResponse'
-      fields: { email: 'entry.1840542881', name: 'entry.56259189', message: 'entry.393870343' },
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSf-VJo-jCc_iLE_nYP3aHHsoN_9O6Z5f1zg_NtJFSGdu7JDPg/formResponse',
+      fields: {
+        email: 'entry.1840542881',
+        name: 'entry.56259189',
+        message: 'entry.393870343',
+      },
     },
   },
   wiki: 'https://minayeh.com/wiki',

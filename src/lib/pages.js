@@ -21,7 +21,7 @@ const backLink = (href, text) => `<a class="back" href="${href}">← ${text}</a>
 /** "Not found": a paper plane that flew off course, with a way home. */
 const notFound = () => `
   <h1 class="pt">Lost?</h1>
-  <p class="lead">This page flew off course, or never existed.</p>
+  <p class="lead">404 Not Found.</p>
   <svg class="lost" viewBox="0 0 520 170" aria-hidden="true">
     <path class="lost-path" d="M10 140 C 120 140, 140 40, 250 60 S 400 150, 470 70" />
     <g class="lost-plane" transform="translate(470 70) rotate(-49)">
@@ -29,7 +29,7 @@ const notFound = () => `
       <polygon points="26,0 -10,0 -30,17" fill="#c4c4cb" />
     </g>
   </svg>
-  <p><a class="ul" href="#/">Take me home</a></p>`;
+  <p><a class="ul" href="#/">Take me back home.</a></p>`;
 
 const STATUS_LABEL = { idea: 'Idea', 'in progress': 'In progress', paused: 'Paused', finished: 'Finished' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

@@ -18,7 +18,7 @@ export const awards = [
   },
   {
     name: '4th Place - Forecasting the Future',
-    description: 'Top 98th percentile for a New York State forecasting tournament, modeling future events. Hosted by the Alliance for Decision Making, counseled by an expert panel (including Daniel Kahneman, Richard Thaler, Carl Wieman, Adam Grant, Gary Kasparov, etc.)',
+    description: 'Top 99th percentile for a New York State forecasting tournament, modeling future events. Hosted by the Alliance for Decision Making, counseled by an expert panel (including Daniel Kahneman, Richard Thaler, Carl Wieman, Adam Grant, Gary Kasparov, etc.)',
     year: '2024',
   },
   {
@@ -53,13 +53,14 @@ export const resume = {
   experience: [
     ['Electrical Subteam, Cornell University Physical Intelligence', '2026 to Present'],
     ['JLCPCB Student Ambassador', '2026 to Present'],
-    ['Cornell Duffield Engineering Ambassador', '2026 to Present']
+    ['Cornell Duffield Engineering Ambassador', '2026 to Present'],
+    ['R&D Intern, MAG Manufacturing', '2026'],
   ],
   education: [
     ['BS + MEng in Electrical & Computer Engineering, College of Engineering, Cornell University', '2025 to 2029'],
     ['Stuyvesant High School, New York City', '2021 to 2025'],
   ],
-  skills: 'Embedded systems, PCB design, TypeScript, Python, printmaking.',
+  skills: 'Embedded systems, PCB design, FPGA, C++, Java, Python, React, TSX, CAD.',
   
   // Activities and side quests: a name and a short description of each.
   activities: [
