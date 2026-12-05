@@ -4,7 +4,7 @@ export const site = {
   nameLines: ['Mina', 'Yeh'], // how the big cover title breaks on phones
   // The cover subtitle. Every item is its own line, so you choose exactly where the breaks go (on a narrow phone
   // a long line can still wrap by itself). A single string works too.
-  subtitle: ['Junior ECE @ Cornell. Prev R&D @ MAG Manufacturing.', '[SITE IN PROGRESS...IMPORTING PROJECTS]'],
+  subtitle: ['ECE @ Cornell. Prev R&D @ MAG Manufacturing.', '[SITE IN PROGRESS...IMPORTING PROJECTS]'],
   email: 'minayeh1347@gmail.com',
   // Contact page, a wrapper around a Google Form: the visitor fills in this site's own form and the answers
   // are sent to your Google Form (and appear in its Responses tab / linked sheet). Setup, once:
@@ -29,7 +29,8 @@ export const site = {
   wiki: 'https://minayeh.com/wiki',
   footer: '© Mina Yeh',
   about:
-    'I believe adamantly in acting with universal human grace, exercising free will, and pursuing all the things of the universe with full-bodied curiosity. Currently leading FPGA CV and autonomy for Cornell University Physical Intelligence. Currently obsessed with exoskeletons, synthesizers, non-linearity, Taekwondo hurricane kicks, and learning how to better build community. Founding Jamboree Engineering @ Cornell for joyous, unconditionally open-access engineering.',
+    'Hello! I\'m Mina, and I\'m a very adamant proponent of exercising free will, side quests, and chasing curiosity. I\'m currently creating automatons for Cornell University Physical Intelligence, and I\'m currently obsessed with exoskeletons, synthesizers, non-linearity, Taekwondo hurricane kicks, and learning how to better build community. Contact me anywhere! I\'d always love to chat!',
+    //'I believe adamantly in acting with universal human grace, exercising free will, and pursuing all the things of the universe with full-bodied curiosity. Currently leading FPGA CV and autonomy for Cornell University Physical Intelligence. Currently obsessed with exoskeletons, synthesizers, non-linearity, Taekwondo hurricane kicks, and learning how to better build community. Founding Jamboree Engineering @ Cornell for joyous, unconditionally open-access engineering.',
   links: {
     Instagram: 'https://www.instagram.com/_heiany/',
     LinkedIn: 'https://www.linkedin.com/in/mina-yeh/',

@@ -4,7 +4,7 @@ year: 2026
 summary: Published professionally in OTHERSIDE Issue 3. The first short story I've written, done in a fugue state during SP2026 finals week. Recursive trolley problems, Prometheus stories, and praying for a better ending. Love and obligation and choice.
 order: 1
 featured: true
-featuredOrder: 6
+featuredOrder: 7
 colors: ['#e6a3cf', '#9bb8f0']
 images: [otherside-issue3.webp]
 cover: otherside-coverart.webp
