@@ -67,6 +67,9 @@ export function tileBg(p, angle) {
 export function stackHTML(p) {
   const imgs = imagesOf(p);
   if (!imgs.length) {
+    if (p.category === 'about-me') {
+      return `<div class="card ph" data-p="0" aria-hidden="true" style="background:linear-gradient(140deg,${p.colors.join(',')})"></div>`;
+    }
     return [0, 1, 2]
       .map((j) => {
         const grad = `linear-gradient(${140 + j * 30}deg,${p.colors[j % 2]},${p.colors[(j + 1) % 2]})`;

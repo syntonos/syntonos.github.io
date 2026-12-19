@@ -4,10 +4,10 @@
  * (`params` = the bit after ? in the address, e.g. #/hardware?tag=KiCad gives { tag: 'KiCad' }).
  */
 import { site } from '../data/site.js';
-import { categories, projects, scoreLabels } from '../data/projects.js';
+import { categories, projects, aboutEntries, scoreLabels } from '../data/projects.js';
 import { awards, resume } from '../data/pages.js';
 import { asset } from './dom.js';
-import { coverOf, galleryOf, imgTag, tileBg } from './media.js';
+import { coverOf, galleryOf, imagesOf, imgTag, tileBg } from './media.js';
 import { carouselHTML } from './carousel.js';
 import { projectBody, renderMarkdown } from './markdown.js';
 import { projectLinks, linkHTML } from './links.js';
@@ -16,7 +16,7 @@ import { now } from 'virtual:content';
 
 // ---------- small helpers ----------
 const EXTERNAL = 'target="_blank" rel="noopener"';
-const inCategory = (key) => projects.filter((p) => p.category === key);
+const inCategory = (key) => (key === 'about-me' ? aboutEntries : projects.filter((p) => p.category === key));
 const backLink = (href, text) => `<a class="back" href="${href}">← ${text}</a>`;
 /** "Not found": a paper plane that flew off course, with a way home. */
 const notFound = () => `
@@ -136,8 +136,19 @@ function categoryPage(key, params = {}) {
 
 // ---------- project page (#/hardware/some-slug) ----------
 function projectPage(categoryKey, slug) {
-  const p = projects.find((q) => q.category === categoryKey && q.slug === slug);
+  const p = inCategory(categoryKey).find((q) => q.slug === slug);
   if (!p) return notFound();
+
+  if (categoryKey === 'about-me') {
+    const images = p.gallery.length ? galleryOf(p) : imagesOf(p);
+    const text = `<div class="pj-text">
+      ${p.summary ? `<p class="lead">${p.summary}</p>` : ''}
+      ${p.body ? `<div class="md">${renderMarkdown(p.body, p)}</div>` : ''}
+    </div>`;
+    return `${backLink('#/about-me', 'About Me')}
+      <h1 class="pt about-title">${p.title}</h1>
+      ${images.length ? `<div class="pj-split">${text}${carouselHTML(images)}</div>` : text}`;
+  }
 
   // The X/10 boxes (only if the project has `scores`). Each project defines its own
   // labels, values and hover notes (see projects.js).

@@ -135,12 +135,12 @@ export function createPlane(state) {
   };
 
   function build() {
-    if (!state.isHome) return;
+    if (!state.isHome && !state.isAbout) return;
     const w = work.clientWidth,
       h = work.scrollHeight,
       cx = w / 2;
     const h2 = $('#wh'),
-      ps = $$('.proj'),
+      ps = $$('.proj', $(state.isAbout ? '#about-entries' : '#selected')),
       en = $('#end');
     // no featured projects: nothing to fly through, so hide the plane and its path
     active = ps.length > 0;
@@ -148,9 +148,11 @@ export function createPlane(state) {
     if (!active) return tp.setAttribute('d', '');
     const lp = ps[ps.length - 1];
     // start: halfway between SELECTED WORK and the first project
-    Y0 = (h2.offsetTop + h2.offsetHeight + ps[0].offsetTop) / 2;
+    Y0 = state.isAbout ? ps[0].offsetTop / 2 : (h2.offsetTop + h2.offsetHeight + ps[0].offsetTop) / 2;
     // end: halfway between the last project and ABOUT ME
-    Y1 = (lp.offsetTop + lp.offsetHeight + en.offsetTop - work.offsetTop + $('#end h2').offsetTop) / 2;
+    Y1 = state.isAbout
+      ? work.clientHeight - 40
+      : (lp.offsetTop + lp.offsetHeight + en.offsetTop - work.offsetTop + $('#end h2').offsetTop) / 2;
     trail.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const NS = Math.max(2, Math.round((Y1 - Y0) / 460));
     const wf = (k) => [1, 0.8, 1.2, 0.9, 1.1][k % 5];

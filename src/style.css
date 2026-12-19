@@ -589,6 +589,29 @@ h3 {
   max-width: 1200px;
   margin: 0 auto;
 }
+#about-intro[hidden],
+.is-about :is(#hero, .dn, #wh, #end) {
+  display: none;
+}
+#about-intro {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(110px, 18vh, 180px) clamp(20px, 6vw, 90px) 0;
+  align-items: center;
+}
+#about-intro .car {
+  position: static;
+  min-width: 0;
+}
+.about-more {
+  border-color: #b89bea;
+  font-size: 0.95rem;
+}
+.is-about .txt h3,
+.about-title {
+  overflow-wrap: anywhere;
+}
+#about-intro h1,
 #end h2 {
   margin: 0 0 20px;
   font-family: 'Bodoni Moda', Didot, serif;
@@ -599,6 +622,7 @@ h3 {
   font-size: clamp(1.9rem, 4.2vw, 3.8rem);
   line-height: 1;
 }
+#about-intro p,
 #end p {
   line-height: 1.7;
   max-width: none; /* fills the column, so it lines up with the RESUME button below */

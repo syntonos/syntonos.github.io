@@ -48,7 +48,7 @@ $('#hero .sub').textContent = [].concat(site.subtitle).join('\n');
 $('.nm').textContent = site.name;
 // the address in the top bar is not plain text on the page: CSS draws it from this reversed copy (see mail.js)
 $('.em').dataset.r = reversedEmail();
-$('#about').textContent = site.about;
+$('#about-intro p').textContent = $('#about').textContent = site.about;
 $('#foot').textContent = site.footer;
 // the "Now" link appears by itself when content/now.md exists (unless you already put it in `nav` in site.js)
 const links =
@@ -89,6 +89,7 @@ function tick() {
   const y = scrollY,
     vh = innerHeight;
   $('#top').classList.toggle('on', !state.isHome || y > vh * 0.8);
+  if (state.isAbout) return plane.update();
   if (!state.isHome) return;
   $('#cA').style.transform = `translate3d(0,${y * 0.16}px,0)`;
   $('#cB').style.transform = `translate3d(0,${y * 0.4}px,0) scale(-1.35,1.35)`;
@@ -142,11 +143,19 @@ function route() {
   const p = path.split('/').filter(Boolean);
   const params = Object.fromEntries(new URLSearchParams(query));
   state.isHome = !p[0];
-  document.body.classList.toggle('is-home', state.isHome); // heavy grain is for the main page only
-  $('#home').style.display = state.isHome ? '' : 'none';
+  state.isAbout = p[0] === 'about-me' && !p[1];
+  const landing = state.isHome || state.isAbout;
+  document.body.classList.toggle('is-home', landing);
+  $('#home').classList.toggle('is-about', state.isAbout);
+  $('#about-intro').hidden = $('#about-entries').hidden = !state.isAbout;
+  $('#selected').hidden = state.isAbout;
+  $('#home').style.display = landing ? '' : 'none';
   const pg = $('#page');
-  pg.style.display = state.isHome ? 'none' : '';
-  if (!state.isHome) {
+  pg.style.display = landing ? 'none' : '';
+  if (state.isAbout) {
+    document.title = 'About Me | ' + site.name;
+    scrollTo(0, 0);
+  } else if (!landing) {
     pg.innerHTML = renderPage(p, params);
     pg.classList.toggle('is-contact', p[0] === 'contact'); // contact page: fit one screen
     setupTileCycling(pg);
@@ -158,11 +167,11 @@ function route() {
   } else document.title = site.name;
   toggleMenu(false);
   // soft page transition: the page that is now showing fades in (see .enter in style.css)
-  const arriving = state.isHome ? $('#home') : pg;
+  const arriving = landing ? $('#home') : pg;
   arriving.classList.remove('enter');
   void arriving.offsetWidth; // lets the animation start again
   arriving.classList.add('enter');
-  state.isHome ? rebuild() : tick();
+  landing ? rebuild() : tick();
   updateScrollLock();
   trackPage(); // counts the page, if analytics is on
 }

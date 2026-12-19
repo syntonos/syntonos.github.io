@@ -62,7 +62,10 @@ const tidy = (p, i) => ({
 });
 
 /** Every project, in order: by category, then by `order`, then newest first (sorted by the build plugin). */
-export const projects = rawProjects.map(tidy);
+export const projects = rawProjects.filter((p) => p.category !== 'about-me').map(tidy);
+
+// Separate from portfolio search, featured work and Next up.
+export const aboutEntries = rawProjects.filter((p) => p.category === 'about-me').map(tidy);
 
 /** The projects shown in "Selected work" on the home page, in `featuredOrder` (then date) order. */
 export const featured = projects

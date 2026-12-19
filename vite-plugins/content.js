@@ -184,9 +184,11 @@ function loadContent(root, isBuild) {
       // a draft may be unfinished, so only the checks above apply to it
       if (!draft) {
         if (typeof data.title !== 'string' || !data.title.trim()) here('needs a "title"');
-        if (data.year === undefined && data.date === undefined)
+        // About Me entries can be undated and start with just a title.
+        if (key !== 'about-me' && data.year === undefined && data.date === undefined)
           here('needs a "year" (or a full "date" like 2026-03-14)');
-        if (!data.summary && !body) here('needs a "summary" or a write-up below the settings');
+        if (key !== 'about-me' && !data.summary && !body)
+          here('needs a "summary" or a write-up below the settings');
       }
       if (data.year !== undefined && !(Number.isInteger(data.year) && data.year > 1900 && data.year < 2200))
         here('"year" must be a 4-digit number');

@@ -3,8 +3,9 @@
  * Shows every project with `featured: true` (in `featuredOrder`), alternating image/text sides.
  */
 import { $, $$ } from './dom.js';
-import { featured } from '../data/projects.js';
-import { stackHTML } from './media.js';
+import { aboutEntries, featured } from '../data/projects.js';
+import { carouselHTML, setupCarousels } from './carousel.js';
+import { coverOf, stackHTML } from './media.js';
 import { projectBody, plainSummary } from './markdown.js';
 import { homeLinks, linkHTML } from './links.js';
 
@@ -13,17 +14,26 @@ import { homeLinks, linkHTML } from './links.js';
  *                            path can be recalculated for the new page height.
  */
 export function renderFeatured(onLayout) {
-  const work = $('#work');
+  const intro = $('#about-intro');
+  const gallery = featured.map((p) => coverOf(p)[0]).filter(Boolean);
+  if (gallery.length) {
+    intro.insertAdjacentHTML('beforeend', carouselHTML(gallery));
+    setupCarousels(intro);
+  }
+  renderRows($('#selected'), featured, onLayout);
+  renderRows($('#about-entries'), aboutEntries, onLayout);
+}
 
-  if (!featured.length) {
+function renderRows(work, entries, onLayout) {
+  if (!entries.length) {
     // no featured projects yet: say so, and the plane has nothing to fly through (plane.js handles that)
     work.insertAdjacentHTML('beforeend', '<p class="empty-note">Projects coming soon.</p>');
     return;
   }
 
-  featured.forEach((p, n) => {
-    const teaser = p.summary || plainSummary(projectBody(p));
-    const links = homeLinks(p); // extra links shown under the text (see `home` / `linksOnHome` in projects.js)
+  entries.forEach((p, n) => {
+    const teaser = p.category === 'about-me' ? p.summary : p.summary || plainSummary(projectBody(p));
+    const links = p.category === 'about-me' ? [] : homeLinks(p); // extra links shown under the text (see `home` / `linksOnHome` in projects.js)
     const article = document.createElement('article');
     article.className = 'proj' + (n % 2 ? ' rev' : ''); // .rev flips the sides
     article.innerHTML = `
@@ -31,14 +41,14 @@ export function renderFeatured(onLayout) {
         <div class="txt">
           <h3>${p.title}</h3>
           <p>${teaser}</p>
-          <a class="ul" href="#/${p.category}/${p.slug}">View project</a>
+          <a class="ul" href="#/${p.category}/${p.slug}">${p.category === 'about-me' ? 'Read more' : 'View project'}</a>
           ${links.length ? `<div class="hl">${links.map(linkHTML).join('')}</div>` : ''}
         </div>`;
     work.appendChild(article);
   });
 
-  $$('.stack').forEach(setupStack);
-  $$('.stack img').forEach((img) => img.addEventListener('load', onLayout));
+  $$('.stack', work).forEach(setupStack);
+  $$('.stack img', work).forEach((img) => img.addEventListener('load', onLayout));
 }
 
 /** How long each image stays on screen before the next fades in (milliseconds). */
