@@ -17,7 +17,9 @@
   --ink: #141414;
   --cf: #91cbfd;
   --gr: #c8c8c8;
-  --about-underline: #b89bea;
+  --underline-pink: #f8cdd7;
+  --underline-blue: #acd5f4;
+  --underline-purple: #b89bea;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -56,6 +58,8 @@ body.is-home::before {
   mask-image: linear-gradient(#000 0, #000 62%, rgba(0, 0, 0, 0.5) 74%, transparent 100%);
 }
 a {
+  -webkit-user-select: none;
+  user-select: none;
   color: inherit;
   text-decoration: none;
 }
@@ -306,7 +310,7 @@ h3 {
 }
 #top .em {
   margin-left: 6px;
-  border-bottom: 3px solid #f8cdd7;
+  border-bottom: 3px solid var(--underline-pink);
   font-size: 0.95rem;
   white-space: nowrap;
 }
@@ -574,7 +578,7 @@ h3 {
   font-size: 1.05rem;
 }
 .ul {
-  border-bottom: 4px solid #f8cdd7;
+  border-bottom: 4px solid var(--underline-pink);
   padding-bottom: 4px;
   transition: 0.3s;
 }
@@ -610,16 +614,22 @@ h3 {
   min-width: 0;
 }
 .about-more {
-  border-color: var(--about-underline);
+  border-color: var(--underline-purple);
   font-size: 0.95rem;
 }
 #about-entries h3 {
   line-height: 1.25;
 }
 #about-entries h3 a {
-  text-decoration: underline var(--about-underline) 0.09em;
+  text-decoration: underline var(--underline-purple) 0.09em;
   text-underline-offset: 0.14em;
   transition: color 0.3s;
+}
+#about-entries .proj:nth-child(3n + 1) h3 a {
+  text-decoration-color: var(--underline-pink);
+}
+#about-entries .proj:nth-child(3n + 2) h3 a {
+  text-decoration-color: var(--underline-blue);
 }
 #about-entries h3 a:hover {
   color: var(--cf);
@@ -1017,7 +1027,7 @@ footer {
   font-weight: 500;
   margin: 36px 0 6px;
   text-decoration: underline;
-  text-decoration-color: #acd5f4;
+  text-decoration-color: var(--underline-blue);
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
@@ -1215,7 +1225,7 @@ footer {
   border-radius: 4px;
 }
 .md a {
-  border-bottom: 3px solid #f8cdd7;
+  border-bottom: 3px solid var(--underline-pink);
   transition: 0.3s;
 }
 .md a:hover {
@@ -1791,7 +1801,7 @@ html.no-scroll body {
 }
 .tags a.on {
   opacity: 1;
-  border-bottom-color: #f8cdd7; /* the same pink as the links */
+  border-bottom-color: var(--underline-pink); /* the same pink as the links */
 }
 
 /* Project page: previous / next project in the same category */
@@ -1864,7 +1874,7 @@ html.no-scroll body {
   width: 100%;
   padding: 6px 2px 10px;
   border: 0;
-  border-bottom: 3px solid #f8cdd7; /* the same pink as the links */
+  border-bottom: 3px solid var(--underline-pink); /* the same pink as the links */
   border-radius: 0;
   background: transparent;
   font: inherit;
