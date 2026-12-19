@@ -19,7 +19,6 @@
   --gr: #c8c8c8;
   --underline-pink: #f8cdd7;
   --underline-blue: #acd5f4;
-  --underline-purple: #b89bea;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -614,22 +613,15 @@ h3 {
   min-width: 0;
 }
 .about-more {
-  border-color: var(--underline-purple);
-  font-size: 0.95rem;
+  font-size: 1.125rem;
 }
 #about-entries h3 {
   line-height: 1.25;
 }
 #about-entries h3 a {
-  text-decoration: underline var(--underline-purple) 0.09em;
+  text-decoration: underline var(--underline-pink) 0.09em;
   text-underline-offset: 0.14em;
   transition: color 0.3s;
-}
-#about-entries .proj:nth-child(3n + 1) h3 a {
-  text-decoration-color: var(--underline-pink);
-}
-#about-entries .proj:nth-child(3n + 2) h3 a {
-  text-decoration-color: var(--underline-blue);
 }
 #about-entries h3 a:hover {
   color: var(--cf);
