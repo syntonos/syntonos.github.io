@@ -24,6 +24,21 @@ export function renderFeatured(onLayout) {
   renderRows($('#about-entries'), aboutEntries, onLayout);
 }
 
+function rowText(p) {
+  const href = `#/${p.category}/${p.slug}`;
+  if (p.category === 'about-me') {
+    return `<h3><a href="${href}">${p.title}</a></h3>
+      ${p.summary ? `<p>${p.summary}</p>` : ''}`;
+  }
+
+  const teaser = p.summary || plainSummary(projectBody(p));
+  const links = homeLinks(p);
+  return `<h3>${p.title}</h3>
+    <p>${teaser}</p>
+    <a class="ul" href="${href}">View project</a>
+    ${links.length ? `<div class="hl">${links.map(linkHTML).join('')}</div>` : ''}`;
+}
+
 function renderRows(work, entries, onLayout) {
   if (!entries.length) {
     // no featured projects yet: say so, and the plane has nothing to fly through (plane.js handles that)
@@ -32,18 +47,11 @@ function renderRows(work, entries, onLayout) {
   }
 
   entries.forEach((p, n) => {
-    const teaser = p.category === 'about-me' ? p.summary : p.summary || plainSummary(projectBody(p));
-    const links = p.category === 'about-me' ? [] : homeLinks(p); // extra links shown under the text (see `home` / `linksOnHome` in projects.js)
     const article = document.createElement('article');
     article.className = 'proj' + (n % 2 ? ' rev' : ''); // .rev flips the sides
     article.innerHTML = `
         <div class="stack">${stackHTML(p)}</div>
-        <div class="txt">
-          <h3>${p.title}</h3>
-          <p>${teaser}</p>
-          <a class="ul" href="#/${p.category}/${p.slug}">${p.category === 'about-me' ? 'Read more' : 'View project'}</a>
-          ${links.length ? `<div class="hl">${links.map(linkHTML).join('')}</div>` : ''}
-        </div>`;
+        <div class="txt">${rowText(p)}</div>`;
     work.appendChild(article);
   });
 

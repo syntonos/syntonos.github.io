@@ -135,8 +135,33 @@ function categoryPage(key, params = {}) {
 }
 
 // ---------- project page (#/hardware/some-slug) ----------
+function projectNavigation(p, siblings) {
+  // Previous / next project in this category's order
+  const at = siblings.indexOf(p);
+  const prev = siblings[at - 1];
+  const after = siblings[at + 1];
+  const stepLink = (q, label) =>
+    q ? `<small>${label}</small><a class="ul" href="#/${q.category}/${q.slug}">${q.title}</a>` : '';
+  const prevNext =
+    siblings.length > 1
+      ? `<div class="pn"><div>${stepLink(prev, 'Previous')}</div><div class="r">${stepLink(after, 'Next')}</div></div>`
+      : '';
+
+  // "Next up": only portfolio projects, even when reading an About Me entry
+  const next = projects
+    .filter((q) => q !== p)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+
+  return `
+    ${prevNext}
+    <h2 class="h3" style="margin-top:84px">Next up</h2>
+    <div class="sug">${next.map((q) => tile(q)).join('')}</div>`;
+}
+
 function projectPage(categoryKey, slug) {
-  const p = inCategory(categoryKey).find((q) => q.slug === slug);
+  const siblings = inCategory(categoryKey);
+  const p = siblings.find((q) => q.slug === slug);
   if (!p) return notFound();
 
   if (categoryKey === 'about-me') {
@@ -147,7 +172,8 @@ function projectPage(categoryKey, slug) {
     </div>`;
     return `${backLink('#/about-me', 'About Me')}
       <h1 class="pt about-title">${p.title}</h1>
-      ${images.length ? `<div class="pj-split">${text}${carouselHTML(images)}</div>` : text}`;
+      ${images.length ? `<div class="pj-split">${text}${carouselHTML(images)}</div>` : text}
+      ${projectNavigation(p, siblings)}`;
   }
 
   // The X/10 boxes (only if the project has `scores`). Each project defines its own
@@ -176,24 +202,6 @@ function projectPage(categoryKey, slug) {
     ? `<div class="lk${allLinks.length <= 3 ? ' few' : ''}">${allLinks.map(linkHTML).join('')}</div>`
     : '';
 
-  // Previous / next project in this category's order
-  const siblings = inCategory(categoryKey);
-  const at = siblings.indexOf(p);
-  const prev = siblings[at - 1];
-  const after = siblings[at + 1];
-  const stepLink = (q, label) =>
-    q ? `<small>${label}</small><a class="ul" href="#/${q.category}/${q.slug}">${q.title}</a>` : '';
-  const prevNext =
-    siblings.length > 1
-      ? `<div class="pn"><div>${stepLink(prev, 'Previous')}</div><div class="r">${stepLink(after, 'Next')}</div></div>`
-      : '';
-
-  // "Next up": three random other projects, from any category
-  const next = projects
-    .filter((q) => q !== p)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
-
   // Description on the left and an image carousel on the right, if the project has a `gallery`
   const body = `<div class="md">${renderMarkdown(projectBody(p), p)}</div>`;
   const gallery = galleryOf(p);
@@ -214,9 +222,7 @@ function projectPage(categoryKey, slug) {
       .join(' · ')}</p>
     ${scoreBoxes}
     ${content}
-    ${prevNext}
-    <h2 class="h3" style="margin-top:84px">Next up</h2>
-    <div class="sug">${next.map(tile).join('')}</div>`;
+    ${projectNavigation(p, siblings)}`;
 }
 
 // ---------- awards (#/awards) ----------

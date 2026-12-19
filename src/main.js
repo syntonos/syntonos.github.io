@@ -145,7 +145,7 @@ function route() {
   state.isHome = !p[0];
   state.isAbout = p[0] === 'about-me' && !p[1];
   const landing = state.isHome || state.isAbout;
-  document.body.classList.toggle('is-home', landing);
+  document.body.classList.toggle('is-home', state.isHome);
   $('#home').classList.toggle('is-about', state.isAbout);
   $('#about-intro').hidden = $('#about-entries').hidden = !state.isAbout;
   $('#selected').hidden = state.isAbout;
@@ -177,7 +177,7 @@ function route() {
 }
 /** The contact page is meant to fit one screen: lock scrolling while it fits, allow it only if it overflows. */
 function updateScrollLock() {
-  const onContact = !state.isHome && $('#page').classList.contains('is-contact');
+  const onContact = !state.isHome && !state.isAbout && $('#page').classList.contains('is-contact');
   // measure #page itself (not the document), so the result does not depend on the lock we apply
   const fits = $('#page').scrollHeight <= innerHeight + 1;
   document.documentElement.classList.toggle('no-scroll', onContact && fits);

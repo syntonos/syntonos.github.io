@@ -17,6 +17,7 @@
   --ink: #141414;
   --cf: #91cbfd;
   --gr: #c8c8c8;
+  --about-underline: #b89bea;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -490,6 +491,11 @@ h3 {
   max-width: 1200px;
   margin: 0 auto;
 }
+@media (width > 760px) {
+  #selected .proj {
+    min-height: 74vh;
+  }
+}
 .proj.rev .stack {
   order: 2;
 }
@@ -604,8 +610,19 @@ h3 {
   min-width: 0;
 }
 .about-more {
-  border-color: #b89bea;
+  border-color: var(--about-underline);
   font-size: 0.95rem;
+}
+#about-entries h3 {
+  line-height: 1.25;
+}
+#about-entries h3 a {
+  text-decoration: underline var(--about-underline) 0.09em;
+  text-underline-offset: 0.14em;
+  transition: color 0.3s;
+}
+#about-entries h3 a:hover {
+  color: var(--cf);
 }
 .is-about .txt h3,
 .about-title {
@@ -1067,6 +1084,9 @@ footer {
   .proj {
     min-height: auto;
     margin-bottom: 12vh;
+  }
+  #selected .proj {
+    margin-bottom: 10vh;
   }
   .proj.rev .stack {
     order: 0;
@@ -1799,6 +1819,7 @@ html.no-scroll body {
 }
 .pn a {
   font-size: 1.2rem;
+  overflow-wrap: anywhere;
 }
 
 /* Shown on the home page while no project is featured yet */

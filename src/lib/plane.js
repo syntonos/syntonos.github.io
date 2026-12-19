@@ -129,15 +129,16 @@ export function createPlane(state) {
   }
 
   const heading = (l) => {
-    const a = tp.getPointAtLength(Math.max(0, l)),
-      b = tp.getPointAtLength(Math.min(L, l + 3));
+    const start = Math.min(l, L - 3);
+    const a = tp.getPointAtLength(start),
+      b = tp.getPointAtLength(start + 3);
     return Math.atan2(b.y - a.y, b.x - a.x);
   };
 
   function build() {
     if (!state.isHome && !state.isAbout) return;
     const w = work.clientWidth,
-      h = work.scrollHeight,
+      h = work.clientHeight,
       cx = w / 2;
     const h2 = $('#wh'),
       ps = $$('.proj', $(state.isAbout ? '#about-entries' : '#selected')),
@@ -149,9 +150,9 @@ export function createPlane(state) {
     const lp = ps[ps.length - 1];
     // start: halfway between SELECTED WORK and the first project
     Y0 = state.isAbout ? ps[0].offsetTop / 2 : (h2.offsetTop + h2.offsetHeight + ps[0].offsetTop) / 2;
-    // end: halfway between the last project and ABOUT ME
+    // Leave room for the plane above the footer when there is no closing About Me section.
     Y1 = state.isAbout
-      ? work.clientHeight - 40
+      ? h - plane.offsetHeight / 2
       : (lp.offsetTop + lp.offsetHeight + en.offsetTop - work.offsetTop + $('#end h2').offsetTop) / 2;
     trail.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const NS = Math.max(2, Math.round((Y1 - Y0) / 460));
@@ -181,14 +182,21 @@ export function createPlane(state) {
     if (!active) return;
     const y = scrollY,
       vh = innerHeight;
-    const r = work.getBoundingClientRect();
-    const q = Math.min(1, Math.max(0, (vh * 0.5 - r.top - Y0) / (Y1 - Y0)));
+    const workTop = work.getBoundingClientRect().top + y;
+    // The viewport center cannot reach the end of a trail just above the footer.
+    // Finish the flight with a little scroll left, so the plane rests on the last dot.
+    const start = workTop + Y0 - vh / 2;
+    const maxScroll = document.documentElement.scrollHeight - vh;
+    const finish = Math.min(workTop + Y1 - vh / 2, maxScroll - Math.min(48, vh * 0.05));
+    const q = Math.min(1, Math.max(0, (y - start) / Math.max(1, finish - start)));
     const l = q * L,
       pt = tp.getPointAtLength(l);
     plane.style.transform = `translate(${pt.x}px,${pt.y}px)`;
     const h = heading(l);
     const bank = Math.max(-0.6, Math.min(0.6, (heading(l + 40) - h) * 5));
-    model.update(h, bank, y);
+    // Ease into the horizontal resting pose instead of snapping at the final point.
+    const flying = Math.min(1, (L - l) / 60);
+    model.update(h * flying, bank * flying, Math.min(y, finish));
   }
   return { build, update };
 }
