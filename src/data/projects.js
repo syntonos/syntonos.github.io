@@ -65,7 +65,11 @@ const tidy = (p, i) => ({
 export const projects = rawProjects.filter((p) => p.category !== 'about-me').map(tidy);
 
 // Separate from portfolio search, featured work and Next up.
-export const aboutEntries = rawProjects.filter((p) => p.category === 'about-me').map(tidy);
+const about = rawProjects.filter((p) => p.category === 'about-me');
+// intro.md supplies the page header and never appears in the list or previous/next links.
+const intro = about.find((p) => p.slug === 'intro');
+export const aboutIntro = intro ? tidy(intro, 0) : null;
+export const aboutEntries = about.filter((p) => p !== intro).map(tidy);
 
 /** The projects shown in "Selected work" on the home page, in `featuredOrder` (then date) order. */
 export const featured = projects

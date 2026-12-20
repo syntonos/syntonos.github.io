@@ -48,7 +48,7 @@ $('#hero .sub').textContent = [].concat(site.subtitle).join('\n');
 $('.nm').textContent = site.name;
 // the address in the top bar is not plain text on the page: CSS draws it from this reversed copy (see mail.js)
 $('.em').dataset.r = reversedEmail();
-$('#about-intro p').textContent = $('#about').textContent = site.about;
+$('#about').textContent = site.about;
 $('#foot').textContent = site.footer;
 // the "Now" link appears by itself when content/now.md exists (unless you already put it in `nav` in site.js)
 const links =
@@ -153,7 +153,7 @@ function route() {
   const pg = $('#page');
   pg.style.display = landing ? 'none' : '';
   if (state.isAbout) {
-    document.title = 'About Me | ' + site.name;
+    document.title = $('#about-intro h1').textContent + ' | ' + site.name;
     scrollTo(0, 0);
   } else if (!landing) {
     pg.innerHTML = renderPage(p, params);

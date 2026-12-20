@@ -3,10 +3,10 @@
  * Shows every project with `featured: true` (in `featuredOrder`), alternating image/text sides.
  */
 import { $, $$ } from './dom.js';
-import { aboutEntries, featured } from '../data/projects.js';
+import { aboutEntries, aboutIntro, featured } from '../data/projects.js';
 import { carouselHTML, setupCarousels } from './carousel.js';
-import { coverOf, stackHTML } from './media.js';
-import { projectBody, plainSummary } from './markdown.js';
+import { coverOf, galleryOf, imagesOf, stackHTML } from './media.js';
+import { projectBody, plainSummary, renderMarkdown } from './markdown.js';
 import { homeLinks, linkHTML } from './links.js';
 
 /**
@@ -15,7 +15,10 @@ import { homeLinks, linkHTML } from './links.js';
  */
 export function renderFeatured(onLayout) {
   const intro = $('#about-intro');
-  const gallery = featured.map((p) => coverOf(p)[0]).filter(Boolean);
+  $('h1', intro).textContent = aboutIntro?.title ?? 'About Me';
+  if (aboutIntro) $('.md', intro).innerHTML = renderMarkdown(projectBody(aboutIntro), aboutIntro);
+  const photos = aboutIntro ? (aboutIntro.gallery.length ? galleryOf(aboutIntro) : imagesOf(aboutIntro)) : [];
+  const gallery = photos.length ? photos : featured.map((p) => coverOf(p)[0]).filter(Boolean);
   if (gallery.length) {
     intro.insertAdjacentHTML('beforeend', carouselHTML(gallery));
     setupCarousels(intro);
