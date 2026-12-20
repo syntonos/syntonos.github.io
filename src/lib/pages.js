@@ -166,7 +166,7 @@ function projectPage(categoryKey, slug) {
 
   if (categoryKey === 'about-me') {
     const images = p.gallery.length ? galleryOf(p) : imagesOf(p);
-    const text = `<div class="pj-text">
+    const text = `<div class="pj-text about-text">
       ${p.summary ? `<p class="lead">${p.summary}</p>` : ''}
       ${p.body ? `<div class="md">${renderMarkdown(p.body, p)}</div>` : ''}
     </div>`;

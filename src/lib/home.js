@@ -21,7 +21,7 @@ export function renderFeatured(onLayout) {
   const gallery = photos.length ? photos : featured.map((p) => coverOf(p)[0]).filter(Boolean);
   if (gallery.length) {
     intro.insertAdjacentHTML('beforeend', carouselHTML(gallery));
-    setupCarousels(intro);
+    setupCarousels(intro, 0.77);
   }
   renderRows($('#selected'), featured, onLayout);
   renderRows($('#about-entries'), aboutEntries, onLayout);

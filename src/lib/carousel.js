@@ -8,7 +8,7 @@
  *   - a 3D model you can spin:      { model: 'board.glb', caption: '...' }    (.glb, .gltf or .stl; drag to rotate)
  *
  * - Smart sizing: the box takes the shape of the current slide, so nothing is cropped
- *   (very tall slides are capped at 70% of the screen height and shown whole).
+ *   (very tall slides are capped at 70% of the screen height by default and shown whole).
  * - Previous / next buttons, dots, swipe or drag, and the left / right arrow keys.
  * - Only the slide in view plays, and a video that is moved away from stops.
  * Styles: ".car" in style.css.
@@ -83,11 +83,11 @@ export function carouselHTML(items) {
 }
 
 /** Makes every carousel inside `root` work. Call after the page HTML is in place. */
-export function setupCarousels(root = document) {
-  root.querySelectorAll('.car').forEach(setup);
+export function setupCarousels(root = document, maxHeightRatio = 0.7) {
+  root.querySelectorAll('.car').forEach((car) => setup(car, maxHeightRatio));
 }
 
-function setup(car) {
+function setup(car, maxHeightRatio) {
   const stage = car.querySelector('.car-stage');
   const slides = [...stage.querySelectorAll('.slide')];
   const dots = [...car.querySelectorAll('.car-dot')];
@@ -104,9 +104,9 @@ function setup(car) {
     return slide.naturalWidth ? slide.naturalHeight / slide.naturalWidth : 0.75;
   }
 
-  /** Smart sizing: make the box as tall as the current slide needs (within 70% of the screen). */
+  /** Smart sizing: make the box as tall as the current slide needs (within the height limit). */
   function fit() {
-    const height = Math.min(stage.clientWidth * ratioOf(slides[current]), innerHeight * 0.7);
+    const height = Math.min(stage.clientWidth * ratioOf(slides[current]), innerHeight * maxHeightRatio);
     if (Math.abs(height - stage.clientHeight) > 1) stage.style.height = `${Math.round(height)}px`;
   }
 
