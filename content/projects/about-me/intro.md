@@ -6,4 +6,4 @@ title: About Me
 gallery: [profile_photo.jpeg]
 ---
 
-Hello! I'm Mina, and I'm a very adamant proponent of exercising free will, side quests, and chasing curiosity. I'm currently creating automatons for Cornell University Physical Intelligence, and I'm currently obsessed with exoskeletons, synthesizers, non-linearity, Taekwondo hurricane kicks, and learning how to better build community. Contact me anywhere! I'd always love to chat!
+Hello! I'm Mina, a sophomore Electrical and Computer Engineering major at Cornell, and I'm an adamant proponent of free will, side quests, and curiosity. I'm currently creating automatons for Cornell University Physical Intelligence, and I'm currently obsessed with exoskeletons, synthesizers, non-linearity, Taekwondo hurricane kicks, and learning how to better build community. Contact me anywhere! I'd always love to chat!
